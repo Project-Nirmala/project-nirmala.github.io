@@ -1,0 +1,12 @@
+pkgname=base
+pkgver=0.9
+pkgrel=33
+pkgdesc="Everything needed for a bootable NirmalaSYS system"
+depends="nirmala-base nirmala-libc nirmala-core sbase-bin bsdtools-bin dash-bin gzip-bin awk-bin wget curl-bin ca-certificates nirpkg nircc-toolchain limine nirmala-kernel"
+source=""
+sha256=""
+
+package() {
+    mkdir -p "$pkgdir/usr/share/nirpkg/meta"
+    echo "$pkgname $pkgver" > "$pkgdir/usr/share/nirpkg/meta/$pkgname"
+}
