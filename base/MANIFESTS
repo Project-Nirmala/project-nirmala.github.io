@@ -52,6 +52,7 @@ usr/include/assert.h
 usr/include/ctype.h
 usr/include/dirent.h
 usr/include/diskfmt.h
+usr/include/endian.h
 usr/include/err.h
 usr/include/errno.h
 usr/include/fcntl.h
@@ -59,6 +60,7 @@ usr/include/fenv.h
 usr/include/float.h
 usr/include/fnmatch.h
 usr/include/getopt.h
+usr/include/glob.h
 usr/include/grp.h
 usr/include/inttypes.h
 usr/include/langinfo.h
