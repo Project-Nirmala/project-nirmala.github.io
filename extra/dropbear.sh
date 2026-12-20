@@ -104,7 +104,7 @@ EOT
 EOT
     sh src/ifndef_wrapper.sh < src/default_options.h > src/default_options_guard.h
     mkdir -p obj
-    BASE="-O2 -std=gnu99 -D_DEFAULT_SOURCE -DMP_32BIT -include sys/select.h"
+    BASE="-O2 -std=gnu99 -D_DEFAULT_SOURCE -DMP_32BIT -DLTC_NO_ASM -DLTC_NO_BSWAP -include sys/select.h"
     DB="$BASE -DHAVE_CONFIG_H -DLOCALOPTIONS_H_EXISTS -DDROPBEAR_SERVER -DDROPBEAR_CLIENT -Isrc -Ilibtomcrypt/src/headers"
     COMMON="dbutil buffer dbhelpers dss bignum signkey rsa dbrandom queue atomicio compat fake-rfc2553 ltc_prng ecc ecdsa sk-ecdsa crypto_desc curve25519 ed25519 sk-ed25519 dbmalloc gensignkey gendss genrsa gened25519"
     CLISVR="common-session packet common-algo common-kex common-channel common-chansession termcodes loginrec tcp-accept listener process-packet dh_groups common-runopts circbuffer list netio chachapoly gcm kex-x25519 kex-dh kex-ecdh kex-pqhybrid sntrup761 mlkem768"
