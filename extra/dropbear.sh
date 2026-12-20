@@ -14,7 +14,7 @@ pcc() {
 }
 
 objlist() {
-    sed -n '/^OBJECTS=/,/^$/p' "$1" | sed 's/^OBJECTS=//; s/\\$//' | tr -s ' \t' '\n\n' | grep '\.o$'
+    tr -c 'A-Za-z0-9_./' '\n' < "$1" | grep "$2" | sort -u
 }
 
 build() {
@@ -117,22 +117,24 @@ EOT
     pcc "$DB" $SRCS
     SRCS=
     LTC=
-    for o in $(objlist libtomcrypt/Makefile.in); do
+    for o in $(objlist libtomcrypt/Makefile.in '^src/.*\.o$'); do
         c=libtomcrypt/${o%.o}.c
         [ -f "$c" ] || continue
         n=obj/ltc_$(basename "$c" .c).o
         SRCS="$SRCS $c:$n"
         LTC="$LTC $n"
     done
+    [ -n "$LTC" ] || { echo "dropbear: empty libtomcrypt object list" >&2; return 1; }
     pcc "$DB -Ilibtommath -DLTC_SOURCE" $SRCS
     SRCS=
     LTM=
-    for o in $(objlist libtommath/Makefile.in); do
+    for o in $(objlist libtommath/Makefile.in '^bn_.*\.o$'); do
         c=libtommath/${o%.o}.c
         n=obj/ltm_$(basename "$c" .c).o
         SRCS="$SRCS $c:$n"
         LTM="$LTM $n"
     done
+    [ -n "$LTM" ] || { echo "dropbear: empty libtommath object list" >&2; return 1; }
     pcc "$BASE -DHAVE_CONFIG_H -DLOCALOPTIONS_H_EXISTS -Isrc -Ilibtommath" $SRCS
     CO=
     for f in $COMMON; do CO="$CO obj/$f.o"; done

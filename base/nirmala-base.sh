@@ -4,7 +4,7 @@ pkgrel=36
 pkgdesc="Base directories, configuration and documentation"
 depends=""
 source="dist/nirmala-base-0.9-r36.tar.gz"
-sha256="1ba770487c23fe583bade1d49ecf36e57416570395d255bba53983de53e8671d"
+sha256="86767f163c4a41e8e2ae5d925964c0737973d2699fc6284e5c197df783c33115"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -C "$pkgdir" -f - 2>/dev/null
