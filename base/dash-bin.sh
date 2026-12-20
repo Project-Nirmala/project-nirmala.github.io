@@ -4,7 +4,7 @@ pkgrel=35
 pkgdesc="The dash shell"
 depends="nirmala-libc"
 source="dist/dash-bin-0.9-r35.tar.gz"
-sha256="f27f2456ec1745371395a3abb1c750ef7e19bdf457c119f86c118f02b10a927e"
+sha256="749327abe56836e9955b24eabb51aa60f94925de2b53a36637b113de068814a9"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -C "$pkgdir" -f - 2>/dev/null

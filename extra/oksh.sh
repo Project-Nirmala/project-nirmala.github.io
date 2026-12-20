@@ -15,6 +15,8 @@ pcc() {
 
 build() {
     cd "$srcdir/oksh-7.8"
+    sed 's/defined(HAVE_SIGLIST) && !defined(__linux__)/0/' trap.c > trap.c.new
+    mv trap.c.new trap.c
     cat > pconfig.h <<'EOF'
 #ifndef __dead
 #define __dead __attribute__((__noreturn__))
@@ -55,7 +57,7 @@ EOF
     OBJS=
     SRCS=
     for f in alloc c_ksh c_sh c_test c_ulimit confstr edit emacs eval exec expr history io issetugid \
-        jobs lex mail main misc path shf siglist signame syn table trap tree tty unvis var version vi vis; do
+        jobs lex mail main misc path shf signame syn table trap tree tty unvis var version vi vis; do
         SRCS="$SRCS $f.c:$f.o"
         OBJS="$OBJS $f.o"
     done
