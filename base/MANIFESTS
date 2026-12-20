@@ -187,7 +187,6 @@ bin/true
 bin/uname
 bin/uniq
 bin/unixtest
-bin/vi
 bin/wc
 sbin/
 sbin/init
@@ -266,6 +265,10 @@ bin/patch
 bin/
 bin/dash
 bin/sh
+@oksh-bin
+bin/
+bin/ksh
+bin/oksh
 @gzip-bin
 bin/
 bin/gunzip
@@ -274,9 +277,6 @@ bin/zcat
 @awk-bin
 bin/
 bin/awk
-@wget
-bin/
-bin/wget
 @curl-bin
 bin/
 bin/curl
