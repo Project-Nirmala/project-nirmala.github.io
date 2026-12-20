@@ -72,6 +72,7 @@ usr/include/netcfg.h
 usr/include/netdb.h
 usr/include/netinet/
 usr/include/netinet/in.h
+usr/include/netinet/ip.h
 usr/include/netinet/tcp.h
 usr/include/paths.h
 usr/include/poll.h
