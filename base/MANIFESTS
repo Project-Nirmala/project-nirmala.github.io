@@ -5,6 +5,7 @@ etc/hosts
 etc/motd
 etc/passwd
 etc/release
+etc/shells
 root/
 root/t.c
 tmp/

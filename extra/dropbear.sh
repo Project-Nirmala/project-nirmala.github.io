@@ -17,6 +17,14 @@ objlist() {
     tr -c 'A-Za-z0-9_./' '\n' < "$1" | grep "$2" | sort -u
 }
 
+need() {
+    bad=0
+    for f in "$@"; do
+        [ -s "$f" ] || { echo "dropbear: missing object $f" >&2; bad=1; }
+    done
+    return $bad
+}
+
 build() {
     cd "$srcdir/dropbear-DROPBEAR_2025.88"
     cat > src/config.h <<'EOT'
@@ -104,6 +112,40 @@ EOT
 EOT
     sh src/ifndef_wrapper.sh < src/default_options.h > src/default_options_guard.h
     mkdir -p obj
+    cat > ltm_stubs.c <<'EOT'
+#include <errno.h>
+#include "tommath_private.h"
+
+long syscall(long number, ...)
+{
+    errno = ENOSYS;
+    return -1;
+}
+
+mp_err s_mp_karatsuba_mul(const mp_int *a, const mp_int *b, mp_int *c)
+{
+    (void)a; (void)b; (void)c;
+    return MP_VAL;
+}
+
+mp_err s_mp_karatsuba_sqr(const mp_int *a, mp_int *b)
+{
+    (void)a; (void)b;
+    return MP_VAL;
+}
+
+mp_err s_mp_toom_mul(const mp_int *a, const mp_int *b, mp_int *c)
+{
+    (void)a; (void)b; (void)c;
+    return MP_VAL;
+}
+
+mp_err s_mp_toom_sqr(const mp_int *a, mp_int *b)
+{
+    (void)a; (void)b;
+    return MP_VAL;
+}
+EOT
     BASE="-O2 -std=gnu99 -D_DEFAULT_SOURCE -DMP_32BIT -DLTC_NO_ASM -DLTC_NO_BSWAP -include sys/select.h"
     DB="$BASE -DHAVE_CONFIG_H -DLOCALOPTIONS_H_EXISTS -DDROPBEAR_SERVER -DDROPBEAR_CLIENT -Isrc -Ilibtomcrypt/src/headers"
     COMMON="dbutil buffer dbhelpers dss bignum signkey rsa dbrandom queue atomicio compat fake-rfc2553 ltc_prng ecc ecdsa sk-ecdsa crypto_desc curve25519 ed25519 sk-ed25519 dbmalloc gensignkey gendss genrsa gened25519"
@@ -136,6 +178,8 @@ EOT
     done
     [ -n "$LTM" ] || { echo "dropbear: empty libtommath object list" >&2; return 1; }
     pcc "$BASE -DHAVE_CONFIG_H -DLOCALOPTIONS_H_EXISTS -Isrc -Ilibtommath" $SRCS
+    cc $BASE -DHAVE_CONFIG_H -DLOCALOPTIONS_H_EXISTS -Isrc -Ilibtommath -c ltm_stubs.c -o obj/ltm_stubs.o || return 1
+    LTM="$LTM obj/ltm_stubs.o"
     CO=
     for f in $COMMON; do CO="$CO obj/$f.o"; done
     CS=
@@ -144,9 +188,12 @@ EOT
     for f in $SVR; do SO="$SO obj/$f.o"; done
     CL=
     for f in $CLI; do CL="$CL obj/$f.o"; done
-    cc -o dropbear $CO $CS $SO $LTC $LTM
-    cc -o dbclient $CO $CS $CL $LTC $LTM
-    cc -o dropbearkey $CO obj/dropbearkey.o $LTC $LTM
+    need $CO $CS $SO $CL obj/dropbearkey.o $LTC $LTM || return 1
+    rm -f libdropbear.a
+    ar rcs libdropbear.a $CO $CS $LTC $LTM
+    cc -o dropbear $SO libdropbear.a
+    cc -o dbclient $CL libdropbear.a
+    cc -o dropbearkey obj/dropbearkey.o libdropbear.a
 }
 
 package() {
