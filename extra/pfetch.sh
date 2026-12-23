@@ -1,6 +1,6 @@
 pkgname=pfetch
 pkgver=1.9.4
-pkgrel=2
+pkgrel=3
 pkgdesc="Small system information tool written in POSIX sh"
 depends=""
 source="https://github.com/Un1q32/pfetch/archive/refs/tags/1.9.4.tar.gz"
@@ -13,7 +13,7 @@ build() {
     { print }
     fn == "get_ascii" && /case .* in/ && !art++ {
         print "        ([Nn]irmala*)\n            read_ascii 6 <<\"NIR\""
-        print " o  .-\"\"\"\"-.\n  o/        \\\n o |  @    @  |\n  /          \\\n (__/\\____/\\__)\nNIR\n        ;;"
+        print " o  .-\"\"\"\"-.\n  o/        \\\no |  @    @  |\n  /          \\\n (__/\\____/\\__)\nNIR\n        ;;"
     }
     /case \$os in/ && !done[fn]++ {
         if (fn == "get_os")
