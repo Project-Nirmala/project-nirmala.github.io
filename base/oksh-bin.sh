@@ -1,10 +1,10 @@
 pkgname=oksh-bin
 pkgver=0.9
-pkgrel=43
+pkgrel=44
 pkgdesc="The oksh shell with history and line editing"
 depends="nirmala-libc"
-source="dist/oksh-bin-0.9-r43.tar.gz"
-sha256="ac13211aff6134f09475c3dbe635ddf1abb5708309b7df34a16f2925e0496806"
+source="dist/oksh-bin-0.9-r44.tar.gz"
+sha256="36d387de0356abd664c0ad0fee86a1bced2668b8585950e38bdcde9c84c71d19"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -C "$pkgdir" -f - 2>/dev/null

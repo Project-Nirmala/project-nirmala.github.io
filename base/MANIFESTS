@@ -134,6 +134,7 @@ usr/include/wctype.h
 usr/lib/
 usr/lib/crt0.o
 usr/lib/libc.a
+usr/lib/libm.a
 @nirmala-core
 bin/
 bin/[
