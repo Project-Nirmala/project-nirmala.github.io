@@ -4,7 +4,7 @@ pkgrel=43
 pkgdesc="The Nirmala package manager"
 depends="dash-bin curl-bin ca-certificates gzip-bin sbase-bin"
 source="dist/nirpkg-0.9-r43.tar.gz"
-sha256="e6cbd80d01322c8d2a1ec6041bca1a50e504330bec4105c8c0c4652d194b5b8c"
+sha256="009a2c69c9d9da371fccb3eb33bd0252c5aad9a7e6d0451e66fd9f0eced2b3d1"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -C "$pkgdir" -f - 2>/dev/null
