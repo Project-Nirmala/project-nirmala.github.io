@@ -4,7 +4,7 @@ pkgrel=43
 pkgdesc="Self tests and examples"
 depends="nirmala-libc"
 source="dist/nirmala-tests-0.9-r43.tar.gz"
-sha256="01bf9e378050f669ed35b4f43474cab598e71c0d8bb0a0370fd7d7d25b7fc652"
+sha256="f3a1df716a09ece04f983ab8bd5007850d9d35593d9cae352c56bef2b3fb889e"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -C "$pkgdir" -f - 2>/dev/null

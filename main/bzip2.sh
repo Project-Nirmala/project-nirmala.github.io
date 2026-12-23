@@ -15,6 +15,10 @@ pcc() {
 
 build() {
     cd "$srcdir/bzip2-1.0.8"
+    sed -i \
+        -e 's/^#   define MY_S_ISREG  S_ISREG$/#   define MY_S_ISREG(x)  S_ISREG(x)/' \
+        -e 's/^#   define MY_S_ISDIR  S_ISDIR$/#   define MY_S_ISDIR(x)  S_ISDIR(x)/' \
+        bzip2.c
     DEFS="-O2 -D_FILE_OFFSET_BITS=64 -D_DEFAULT_SOURCE"
     OBJS=
     SRCS=
