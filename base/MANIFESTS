@@ -112,6 +112,7 @@ usr/include/sys/statfs.h
 usr/include/sys/statvfs.h
 usr/include/sys/swap.h
 usr/include/sys/syscall.h
+usr/include/sys/sysctl.h
 usr/include/sys/sysinfo.h
 usr/include/sys/sysmacros.h
 usr/include/sys/termios.h
@@ -180,6 +181,7 @@ bin/sort
 bin/swapoff
 bin/swapon
 bin/sync
+bin/sysctl
 bin/tail
 bin/tee
 bin/test
