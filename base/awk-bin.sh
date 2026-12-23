@@ -4,7 +4,7 @@ pkgrel=44
 pkgdesc="The awk language"
 depends="nirmala-libc"
 source="dist/awk-bin-0.9-r44.tar.gz"
-sha256="130cc227f000139a9eeaddd7ecaaa6a99cccceea2c18a966cc8959ab63e97fab"
+sha256="2a49528731e64d13d028db47cb1ebc99eefd6707b9e7c3aab4ed3f33855d176f"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -C "$pkgdir" -f - 2>/dev/null

@@ -1,6 +1,6 @@
 pkgname=pfetch
 pkgver=1.9.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Small system information tool written in POSIX sh"
 depends=""
 source="https://github.com/Un1q32/pfetch/archive/refs/tags/1.9.4.tar.gz"
@@ -18,6 +18,8 @@ build() {
     /case \$os in/ && !done[fn]++ {
         if (fn == "get_os")
             print "        (Nirmala*) distro=\"NirmalaSYS $(uname -r)\" ;;"
+        if (fn == "get_host")
+            print "        (Nirmala*) host=\"$(sysctl -n hw.vendor) $(sysctl -n hw.product)\" ;;"
         if (fn == "get_uptime")
             print "        (Nirmala*) s=$(sysctl -n kern.uptime) ;;"
         if (fn == "get_memory")
