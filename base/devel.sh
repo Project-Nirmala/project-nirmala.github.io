@@ -2,7 +2,7 @@ pkgname=devel
 pkgver=0.9
 pkgrel=47
 pkgdesc="Everything needed to build ports"
-depends="nircc-toolchain sbase-bin bsdtools-bin awk-bin"
+depends="nircc-toolchain bsdtools-bin awk-bin"
 source=""
 sha256=""
 
