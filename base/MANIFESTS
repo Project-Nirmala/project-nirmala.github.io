@@ -103,6 +103,7 @@ usr/include/sys/mouse.h
 usr/include/sys/param.h
 usr/include/sys/poll.h
 usr/include/sys/queue.h
+usr/include/sys/random.h
 usr/include/sys/reboot.h
 usr/include/sys/resource.h
 usr/include/sys/select.h

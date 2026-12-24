@@ -1,10 +1,10 @@
 pkgname=sbase-bin
 pkgver=0.9
-pkgrel=1
+pkgrel=47
 pkgdesc="Portable Unix tools (sbase)"
 depends="nirmala-libc"
-source="dist/sbase-bin-0.9-r1.tar.gz"
-sha256="c8bb05df2e3d11b368bd8d2a9fd8da2643549d960a47beaec58baf93631edb4b"
+source="dist/sbase-bin-0.9-r47.tar.gz"
+sha256="5d207dc53a6d5180357037c84e7e31a4dbcf1616d07c87e0b4e06239906bc3b9"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -C "$pkgdir" -f - 2>/dev/null

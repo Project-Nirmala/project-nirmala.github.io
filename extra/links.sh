@@ -1,7 +1,7 @@
 pkgname=links
 pkgver=2.8
 pkgrel=4
-pkgdesc="Links, a text-mode (terminal only, no SSL) web, ftp and gopher browser"
+pkgdesc="Links, web browser accessible from terminal"
 depends="devel zlib bzip2 bearssl"
 source="https://github.com/wcizmowski/links/archive/fc907dd7d0af86aaa9952e5e5f650f78bdf9e9c1.tar.gz"
 sha256="200798953b63399da8f48c3ecd7663d17fcc80802d929502de0523690dfebdef"

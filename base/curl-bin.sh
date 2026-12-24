@@ -1,10 +1,10 @@
 pkgname=curl-bin
 pkgver=0.9
-pkgrel=1
+pkgrel=47
 pkgdesc="curl with BearSSL"
 depends="nirmala-libc ca-certificates"
-source="dist/curl-bin-0.9-r1.tar.gz"
-sha256="82b1af1821824b3ae2400422013bbba13bd6584dc480593b157b0e987edc121d"
+source="dist/curl-bin-0.9-r47.tar.gz"
+sha256="e298584ad516391c6e912f0239e542a947b54ecc657181e1750480823593b82d"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -C "$pkgdir" -f - 2>/dev/null
