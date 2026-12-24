@@ -4,7 +4,7 @@ pkgrel=1
 pkgdesc="diff, patch and other BSD tools"
 depends="nirmala-libc"
 source="dist/bsdtools-bin-0.9-r1.tar.gz"
-sha256="0e4d99c4cc622f2e48434074b6e19f55eff3b4a5bcf15e622b4ded9e917e9252"
+sha256="c0b84936de8a00c4f3bd958a9274f232fdb07cde367a32ca8a94608b40072515"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -C "$pkgdir" -f - 2>/dev/null
