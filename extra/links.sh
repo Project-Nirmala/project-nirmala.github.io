@@ -1,6 +1,6 @@
 pkgname=links
 pkgver=2.8
-pkgrel=3
+pkgrel=4
 pkgdesc="Links, a text-mode (terminal only, no SSL) web, ftp and gopher browser"
 depends="devel zlib bzip2 bearssl"
 source="https://github.com/wcizmowski/links/archive/fc907dd7d0af86aaa9952e5e5f650f78bdf9e9c1.tar.gz"
@@ -480,7 +480,7 @@ const char *SSL_get_cipher_version(const SSL *ssl)
 }
 EOF
     sed 's/SSL_set_fd(c->ssl, \*b->sock);/&\
-\t\t{ unsigned char *h = get_host_name(c->url); nir_ssl_set_host(c->ssl, (char *)h); mem_free(h); }/' connect.c > connect.tmp
+{ unsigned char *h = get_host_name(c->url); nir_ssl_set_host(c->ssl, (char *)h); mem_free(h); }/' connect.c > connect.tmp
     cat connect.tmp > connect.c
     DEFS="-I. -DHAVE_CONFIG_H -O2 -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=700"
     SRCS=
