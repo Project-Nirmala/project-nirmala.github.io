@@ -4,7 +4,7 @@ pkgrel=47
 pkgdesc="Limine UEFI boot loader"
 depends=""
 source="dist/limine-0.9-r47.tar.gz"
-sha256="d02890e317126a2a8b625676fa0daa5f1e494be1fc21ba62117cbdf9e90e9e6d"
+sha256="340a87dcd1d74b31bbd4eb70ef97b81a349c6819ec99408760cb0ec1e6117549"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -C "$pkgdir" -f - 2>/dev/null
