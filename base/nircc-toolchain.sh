@@ -4,7 +4,7 @@ pkgrel=47
 pkgdesc="C compiler, linker and make"
 depends="nirmala-libc"
 source="dist/nircc-toolchain-0.9-r47.tar.gz"
-sha256="58d0a3ab0deade66cffe45b210fec6dc0177812ad5d9788a6990dffc6ef493c4"
+sha256="c7cb7d817a8dce506cef4081bef7bc9aa681d430ca94f227bf820e036c5de337"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -C "$pkgdir" -f - 2>/dev/null
