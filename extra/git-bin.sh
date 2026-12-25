@@ -1,16 +1,16 @@
 pkgname=git-bin
 handle=git
 pkgver=2.47.1
-pkgrel=1
-pkgdesc="git (local repositories, no network transports) built from source (prebuilt)"
-depends="zlib"
-source="https://github.com/Project-Nirmala/project-nirmala.github.io/releases/download/bin-git-2.47.1-1/git-2.47.1-1-x86_64.tar.gz"
-sha256="9d9de54f0057b9d1722cb83bae75a03f97c9ac8f9caf97b5255fd1148714bf04"
+pkgrel=3
+pkgdesc="git (with http and https transports, LibreSSL) built from source (prebuilt)"
+depends="zlib libcurl libressl"
+source="https://github.com/Project-Nirmala/project-nirmala.github.io/releases/download/bin-git-2.47.1-3/git-2.47.1-3-x86_64.tar.gz"
+sha256="7e6e637b7d77c750597e1a406f4ca0abe713a738e0bff150244c9c8486075348"
 
 build() {
     :
 }
 
 package() {
-    cp -R "$srcdir/git-2.47.1-1/." "$pkgdir/"
+    cp -R "$srcdir/git-2.47.1-3/." "$pkgdir/"
 }

@@ -1,4 +1,5 @@
 pkgname=libressl-bin
+handle=libressl
 pkgver=4.3.1
 pkgrel=2
 pkgdesc="TLS and cryptography libraries (libcrypto, libssl, libtls) (prebuilt)"
