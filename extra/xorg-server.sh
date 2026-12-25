@@ -1,10 +1,10 @@
 pkgname=xorg-server
 pkgver=21.1.12
-pkgrel=1
+pkgrel=2
 pkgdesc="Xnirmala X server (xorg-server 21.1.12 with the Nirmala framebuffer DDX) and xkbcomp"
 depends="devel xorgproto xtrans libxau zlib"
 source="dist/xorg-nirmala-21.1.12.tar.gz"
-sha256="a7a7e3f037c65d67b893a23ccaf73727f84fe4b946bcbcf575fe2eacb84525b1"
+sha256="34f97cf4c999341a176cb44ddd7783e8e087c59bfd801b80e968a286155d16a2"
 
 build() {
     cd "$srcdir/xorg-nirmala-21.1.12"
