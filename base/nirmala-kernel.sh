@@ -4,7 +4,7 @@ pkgrel=51
 pkgdesc="NirmalaSYS kernel image"
 depends=""
 source="dist/nirmala-kernel-0.9-r51.tar.gz"
-sha256="a5484368c90c8787f452c2f23c66601befe29c9958974567e158bf2dd12cc1d7"
+sha256="b81cd93dbe0e3b58c1be9bebfe45bc56ba7c0fa8242f6bb08f6555857f0c3e22"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null

@@ -1,8 +1,8 @@
 pkgname=libxmu
 pkgver=1.1.3
-pkgrel=1
+pkgrel=2
 pkgdesc="X11 Xmu library"
-depends="devel xorgproto libx11 libxext libxt"
+depends="devel xorgproto libxmuu libx11 libxext libxt"
 source="http://archive.ubuntu.com/ubuntu/pool/main/libx/libxmu/libxmu_1.1.3.orig.tar.gz"
 sha256="5bd9d4ed1ceaac9ea023d86bf1c1632cd3b172dce4a193a72a94e1d9df87a62e"
 
@@ -31,9 +31,8 @@ build() {
 
 package() {
     cd "$srcdir/libXmu-1.1.3"
-    mkdir -p "$pkgdir/usr/lib/pkgconfig" "$pkgdir/usr/include/X11/Xmu"
+    mkdir -p "$pkgdir/usr/lib/pkgconfig"
     cp libXmu.a "$pkgdir/usr/lib/"
-    cp include/X11/Xmu/*.h "$pkgdir/usr/include/X11/Xmu/"
     cat > "$pkgdir/usr/lib/pkgconfig/xmu.pc" <<'EOT'
 Name: xmu
 Description: X11 Xmu library
