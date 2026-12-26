@@ -4,7 +4,7 @@ pkgrel=51
 pkgdesc="Nirmala system programs, init and login"
 depends="nirmala-libc"
 source="dist/nirmala-core-0.9-r51.tar.gz"
-sha256="03bfe7b19b7b0c9b614525acb2476cedb7996bec92029e6ee2fab5c6bf36632b"
+sha256="46cf4a56b2d5d19658189e7d4596cfc95ac0648d4cfba554e9d61fbc4e244d8e"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null
