@@ -4,7 +4,7 @@ pkgrel=49
 pkgdesc="OpenBSD userland tools, including netcat"
 depends="nirmala-libc"
 source="dist/bsdtools-bin-0.9-r49.tar.gz"
-sha256="905e15808c84ddde767f7ab8fb632317c361f601ef5c50b29a9f7b97b4de5e1b"
+sha256="58833ccb3e0155795819793789c6039b04aa0178469d3f077540de48a0f1b264"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -C "$pkgdir" -f - 2>/dev/null
