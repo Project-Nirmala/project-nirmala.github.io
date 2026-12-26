@@ -1,10 +1,10 @@
 pkgname=xinit
 pkgver=1.4.2
-pkgrel=1
+pkgrel=2
 pkgdesc="X session starter (xinit and startx) for Xnirmala"
-depends="devel xorgproto libx11 libxcb libxau libxdmcp xorg-server st"
-source="http://archive.ubuntu.com/ubuntu/pool/main/x/xinit/xinit_1.4.2.orig.tar.gz"
-sha256="9121c9162f6dedab1229a8c4ed4021c4d605699cb0da580ac2ee1b0c96b3f60e"
+depends="devel xorgproto libx11 libxcb libxau libxdmcp xorg-server st xauth"
+source="http://archive.ubuntu.com/ubuntu/pool/main/x/xinit/xinit_1.4.2.orig.tar.gz dist/xinit-gen-nirmala-1.4.2.tar.gz"
+sha256="9121c9162f6dedab1229a8c4ed4021c4d605699cb0da580ac2ee1b0c96b3f60e dbe39b1d5ceca59893cddd2b371a112d02f30877556d5fb92c43e4467bff21db"
 
 build() {
     cd "$srcdir/xinit-1.4.2"
@@ -17,10 +17,7 @@ package() {
     cd "$srcdir/xinit-1.4.2"
     mkdir -p "$pkgdir/usr/bin" "$pkgdir/etc/X11/xinit"
     cp xinit "$pkgdir/usr/bin/xinit"
-    cat > "$pkgdir/usr/bin/startx" <<'EOT'
-#!/bin/sh
-exec xinit "$@"
-EOT
+    cp "$srcdir/xinit-gen/startx" "$pkgdir/usr/bin/startx"
     cat > "$pkgdir/etc/X11/xinit/xserverrc" <<'EOT'
 #!/bin/sh
 if [ ! -d /tmp/.X11-unix ]; then
