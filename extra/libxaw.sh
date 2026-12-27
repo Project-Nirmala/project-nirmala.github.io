@@ -1,6 +1,6 @@
 pkgname=libxaw
 pkgver=1.0.14
-pkgrel=1
+pkgrel=2
 pkgdesc="X11 Xaw library"
 depends="devel xorgproto libx11 libxext libxt libxmu libxpm"
 source="http://archive.ubuntu.com/ubuntu/pool/main/libx/libxaw/libxaw_1.0.14.orig.tar.gz"

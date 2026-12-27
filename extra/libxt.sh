@@ -1,6 +1,6 @@
 pkgname=libxt
 pkgver=1.2.1
-pkgrel=1
+pkgrel=2
 pkgdesc="X11 Xt library"
 depends="devel xorgproto libx11 libice libsm"
 source="http://archive.ubuntu.com/ubuntu/pool/main/libx/libxt/libxt_1.2.1.orig.tar.gz dist/libxt-generated-1.2.1.tar.gz"

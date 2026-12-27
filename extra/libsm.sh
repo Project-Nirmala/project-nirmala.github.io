@@ -1,6 +1,6 @@
 pkgname=libsm
 pkgver=1.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc="X11 SM library"
 depends="devel xorgproto xtrans libice"
 source="http://archive.ubuntu.com/ubuntu/pool/main/libs/libsm/libsm_1.2.3.orig.tar.gz"

@@ -1,6 +1,6 @@
 pkgname=libice
 pkgver=1.0.10
-pkgrel=1
+pkgrel=2
 pkgdesc="X11 ICE library"
 depends="devel xorgproto xtrans"
 source="http://archive.ubuntu.com/ubuntu/pool/main/libi/libice/libice_1.0.10.orig.tar.gz"

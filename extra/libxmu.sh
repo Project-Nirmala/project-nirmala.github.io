@@ -1,6 +1,6 @@
 pkgname=libxmu
 pkgver=1.1.3
-pkgrel=2
+pkgrel=3
 pkgdesc="X11 Xmu library"
 depends="devel xorgproto libxmuu libx11 libxext libxt"
 source="http://archive.ubuntu.com/ubuntu/pool/main/libx/libxmu/libxmu_1.1.3.orig.tar.gz"

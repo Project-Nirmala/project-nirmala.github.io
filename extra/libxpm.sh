@@ -1,6 +1,6 @@
 pkgname=libxpm
 pkgver=3.5.17
-pkgrel=1
+pkgrel=2
 pkgdesc="X11 Xpm library"
 depends="devel xorgproto libx11"
 source="http://archive.ubuntu.com/ubuntu/pool/main/libx/libxpm/libxpm_3.5.17.orig.tar.gz"

@@ -1,6 +1,6 @@
 pkgname=xtapps
 pkgver=1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Xt apps: xeyes, xclock, xmessage"
 depends="devel xorgproto libx11 libxcb libxau libxdmcp libxext libice libsm libxt libxmu libxpm libxaw"
 source="dist/xtapps-nirmala-1.0.tar.gz"
