@@ -122,6 +122,7 @@ usr/include/sys/reboot.h
 usr/include/sys/resource.h
 usr/include/sys/select.h
 usr/include/sys/socket.h
+usr/include/sys/soundcard.h
 usr/include/sys/stat.h
 usr/include/sys/statfs.h
 usr/include/sys/statvfs.h
@@ -169,6 +170,7 @@ bin/install
 bin/loadkeys
 bin/login
 bin/lsblk
+bin/mixer
 bin/mkswap
 bin/ping
 bin/poweroff
@@ -179,6 +181,8 @@ bin/swapoff
 bin/swapon
 bin/sysctl
 bin/unixtest
+bin/wavplay
+bin/wavrec
 sbin/
 sbin/init
 @bsdtools-bin

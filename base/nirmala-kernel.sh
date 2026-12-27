@@ -1,10 +1,10 @@
 pkgname=nirmala-kernel
 pkgver=0.9
-pkgrel=52
+pkgrel=56
 pkgdesc="NirmalaSYS kernel image"
 depends=""
-source="dist/nirmala-kernel-0.9-r52.tar.gz"
-sha256="59b117f4e485c8373cb81d7c7bc0ad3e05a0c2e99ae83d65357916459d21ba51"
+source="dist/nirmala-kernel-0.9-r56.tar.gz"
+sha256="e08d8c2e8e3fcf3243bb8e970e8d7a42118e2fd6698652a6b7d0d4a50881aaa4"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null
