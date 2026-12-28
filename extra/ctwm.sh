@@ -1,6 +1,6 @@
 pkgname=ctwm
 pkgver=4.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Claude's tab window manager, an extended twm"
 depends="devel xz yacc xorgproto libx11 libxcb libxau libxdmcp libxext libice libsm libxt libxmu libxpm st xorg-server"
 source="https://www.ctwm.org/dist/ctwm-4.1.0.tar.xz"
@@ -30,6 +30,104 @@ build() {
 #define USE_SESSION
 #define SESSION
 EOT
+    cat > build/corefont.h <<'EOT'
+#include <stdlib.h>
+#include <string.h>
+#include <X11/Xlib.h>
+#include <X11/Xutil.h>
+
+typedef struct {
+    XFontStruct *font;
+    char *name;
+    XFontSetExtents ext;
+} CoreFont;
+
+static inline XFontSet core_create(Display *d, const char *names, char ***missing, int *count, char **def)
+{
+    CoreFont *c = calloc(1, sizeof(*c));
+    char *first = strdup(names);
+
+    *missing = 0;
+    *count = 0;
+    *def = "";
+    if (!c || !first)
+        return 0;
+    first[strcspn(first, ",")] = 0;
+    c->font = XLoadQueryFont(d, first);
+    if (!c->font)
+        c->font = XLoadQueryFont(d, "fixed");
+    free(first);
+    if (!c->font) {
+        free(c);
+        return 0;
+    }
+    c->name = "fixed";
+    c->ext.max_logical_extent.y = -c->font->ascent;
+    c->ext.max_logical_extent.width = c->font->max_bounds.width;
+    c->ext.max_logical_extent.height = c->font->ascent + c->font->descent;
+    c->ext.max_ink_extent = c->ext.max_logical_extent;
+    return (XFontSet)c;
+}
+
+static inline void core_free(Display *d, XFontSet s)
+{
+    CoreFont *c = (CoreFont *)s;
+
+    XFreeFont(d, c->font);
+    free(c);
+}
+
+static inline XFontSetExtents *core_extents(XFontSet s)
+{
+    return &((CoreFont *)s)->ext;
+}
+
+static inline int core_fonts(XFontSet s, XFontStruct ***fonts, char ***names)
+{
+    CoreFont *c = (CoreFont *)s;
+
+    *fonts = &c->font;
+    *names = &c->name;
+    return 1;
+}
+
+static inline int core_text(XFontSet s, const char *text, int len, XRectangle *ink, XRectangle *logical)
+{
+    XFontStruct *f = ((CoreFont *)s)->font;
+    int width = XTextWidth(f, text, len);
+    XRectangle r;
+
+    r.x = 0;
+    r.y = -f->ascent;
+    r.width = width;
+    r.height = f->ascent + f->descent;
+    if (ink)
+        *ink = r;
+    if (logical)
+        *logical = r;
+    return width;
+}
+
+static inline void core_draw(Display *d, Drawable w, XFontSet s, GC gc, int x, int y, const char *text, int len)
+{
+    XSetFont(d, gc, ((CoreFont *)s)->font->fid);
+    XDrawString(d, w, gc, x, y, text, len);
+}
+
+static inline void core_image(Display *d, Drawable w, XFontSet s, GC gc, int x, int y, const char *text, int len)
+{
+    XSetFont(d, gc, ((CoreFont *)s)->font->fid);
+    XDrawImageString(d, w, gc, x, y, text, len);
+}
+
+#define XCreateFontSet core_create
+#define XFreeFontSet core_free
+#define XExtentsOfFontSet core_extents
+#define XFontsOfFontSet core_fonts
+#define XmbTextExtents core_text
+#define XmbDrawString core_draw
+#define XmbDrawImageString core_image
+EOT
     SRCS="add_window animate clargs clicktofocus colormaps ctopts ctwm_main ctwm_shutdown
         ctwm_takeover ctwm_wrap cursor drawing event_core event_handlers event_names event_utils
         functions functions_icmgr_wsmgr functions_identify functions_misc functions_warp
@@ -43,7 +141,7 @@ EOT
     OBJS=
     for f in $SRCS; do
         echo "  CC $f.c"
-        cc -O2 -D_GNU_SOURCE -include sys/select.h -Dlrand48=random -Ibuild -I. -c "$f.c" -o "$f.o"
+        cc -O2 -D_GNU_SOURCE -include sys/select.h -Dlrand48=random -include corefont.h -Ibuild -I. -c "$f.c" -o "$f.o"
         OBJS="$OBJS $f.o"
     done
     cc -o ctwm $OBJS -lXpm -lXmu -lXt -lSM -lICE -lXext -lX11 -lxcb -lXau -lXdmcp
