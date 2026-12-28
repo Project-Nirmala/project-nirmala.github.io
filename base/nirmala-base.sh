@@ -1,10 +1,10 @@
 pkgname=nirmala-base
-pkgver=0.9
-pkgrel=61
+pkgver=0.1
+pkgrel=62
 pkgdesc="Base directories, configuration and documentation"
 depends=""
-source="dist/nirmala-base-0.9-r61.tar.gz"
-sha256="7f33fed109b4d4d0c4273b5e06241ab98b68fb04025cb95c26c49082a491f336"
+source="dist/nirmala-base-0.1-r62.tar.gz"
+sha256="a0a4bd0772c42e203269008ba29179a61ec71d4dda2f347a4602f397ba250768"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null

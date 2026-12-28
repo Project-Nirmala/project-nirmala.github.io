@@ -1,10 +1,10 @@
 pkgname=nircc-toolchain
-pkgver=0.9
-pkgrel=61
+pkgver=0.1
+pkgrel=62
 pkgdesc="C compiler, linker and make"
 depends="nirmala-libc"
-source="dist/nircc-toolchain-0.9-r61.tar.gz"
-sha256="63f906b76e785dae2d6d1c4156b4ef8f9f8f00bb529efe45b7d436b573e6b87f"
+source="dist/nircc-toolchain-0.1-r62.tar.gz"
+sha256="e4cec3b431f4079fbdc9edbe3c99fa82be18ae9b94291443a116ac6e22137dac"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null
