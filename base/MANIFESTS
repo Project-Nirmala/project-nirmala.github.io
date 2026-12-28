@@ -181,6 +181,7 @@ bin/swapoff
 bin/swapon
 bin/sysctl
 bin/unixtest
+bin/vidmode
 bin/wavplay
 bin/wavrec
 sbin/
