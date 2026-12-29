@@ -1,10 +1,10 @@
 pkgname=nirmala-tests
 pkgver=0.1
-pkgrel=62
+pkgrel=63
 pkgdesc="Self tests and examples"
 depends="nirmala-libc"
-source="dist/nirmala-tests-0.1-r62.tar.gz"
-sha256="f92909f525566ac541ed27c35dc4da33a1a05f597d0350f2fcf494be7372e211"
+source="dist/nirmala-tests-0.1-r63.tar.gz"
+sha256="954c86b4b0029eafd64d3bba29f8eb9b64a2398fe7153f9643027dda85e69beb"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null
