@@ -140,6 +140,7 @@ usr/include/sys/uio.h
 usr/include/sys/un.h
 usr/include/sys/utsname.h
 usr/include/sys/version.h
+usr/include/sys/vt.h
 usr/include/sys/wait.h
 usr/include/syslog.h
 usr/include/termios.h
@@ -159,6 +160,7 @@ usr/lib/libm.a
 bin/
 bin/[
 bin/ar
+bin/chvt
 bin/clear
 bin/df
 bin/doas

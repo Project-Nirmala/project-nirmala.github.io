@@ -4,7 +4,7 @@ pkgrel=62
 pkgdesc="gzip, gunzip and zcat"
 depends="nirmala-libc"
 source="dist/gzip-bin-0.1-r62.tar.gz"
-sha256="fe8addd0807b4ee44a8d35e4b6c267b7eb189f15029892dd89b6ba3bdb6c1d6c"
+sha256="a7b4ddb8626f171dc7ad1ec02936081458efae9d4cac6e4c55244cd9c956f752"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null
