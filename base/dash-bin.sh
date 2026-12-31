@@ -1,10 +1,10 @@
 pkgname=dash-bin
 pkgver=0.1
-pkgrel=70
+pkgrel=71
 pkgdesc="The dash shell"
 depends="nirmala-libc"
-source="dist/dash-bin-0.1-r70.tar.gz"
-sha256="d5e2c0e14d8cd9f2aedef28bec83423136236b444a043a799652fa573ebe9aa7"
+source="dist/dash-bin-0.1-r71.tar.gz"
+sha256="e7a145a90980daa1ced005f87daefe63e6ccd5041618cee30b3399dc5c688a64"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null

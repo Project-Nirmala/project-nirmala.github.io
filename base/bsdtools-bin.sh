@@ -1,10 +1,10 @@
 pkgname=bsdtools-bin
 pkgver=0.1
-pkgrel=70
+pkgrel=71
 pkgdesc="OpenBSD userland tools, including netcat"
 depends="nirmala-libc"
-source="dist/bsdtools-bin-0.1-r70.tar.gz"
-sha256="4ef32f5c721b5a8dee008b27cd0a15fcfb17790df33e6f3d36ae39f029897ec3"
+source="dist/bsdtools-bin-0.1-r71.tar.gz"
+sha256="bd665e36663286d1de8f307eefb9c4d599a5f21e99c1f3a1aa312719a516dac1"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null
