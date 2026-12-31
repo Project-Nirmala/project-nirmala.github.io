@@ -1,10 +1,10 @@
 pkgname=gzip-bin
 pkgver=0.1
-pkgrel=68
+pkgrel=69
 pkgdesc="gzip, gunzip and zcat"
 depends="nirmala-libc"
-source="dist/gzip-bin-0.1-r68.tar.gz"
-sha256="b994e26b4353210a51920b62ec85a876a4e57dfe2c649df2d5b6b5b44e13604a"
+source="dist/gzip-bin-0.1-r69.tar.gz"
+sha256="7a5eb2c4e8c82bfe7c1a513a17b83723b91b43d015df52d118bcdb9a66113762"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null

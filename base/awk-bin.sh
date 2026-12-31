@@ -1,10 +1,10 @@
 pkgname=awk-bin
 pkgver=0.1
-pkgrel=68
+pkgrel=69
 pkgdesc="The awk language"
 depends="nirmala-libc"
-source="dist/awk-bin-0.1-r68.tar.gz"
-sha256="7bb6f3d81ec2d464efe6e92c91c2f86ab3ea62c2605b375e626fd57a312bd083"
+source="dist/awk-bin-0.1-r69.tar.gz"
+sha256="68cf045d19d49926ac3ffaf7be9e5f8c3be51d52c5cc88b08f6df483816cce82"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null
