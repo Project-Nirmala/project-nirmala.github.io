@@ -1,10 +1,10 @@
 pkgname=nirpkg
 pkgver=0.1
-pkgrel=69
+pkgrel=70
 pkgdesc="The Nirmala package manager"
 depends="dash-bin curl-bin ca-certificates gzip-bin bsdtools-bin"
-source="dist/nirpkg-0.1-r69.tar.gz"
-sha256="a5cef67b5b4673e348facb6fc563b9efdd81c0a59cca188e40dd733204a0d1f2"
+source="dist/nirpkg-0.1-r70.tar.gz"
+sha256="625e2643974277d75b5cbf3d49a48a50b81f237de48aae8668d0a8e6aacb02a1"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null

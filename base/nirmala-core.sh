@@ -1,10 +1,10 @@
 pkgname=nirmala-core
 pkgver=0.1
-pkgrel=69
+pkgrel=70
 pkgdesc="Nirmala system programs, init and login"
 depends="nirmala-libc"
-source="dist/nirmala-core-0.1-r69.tar.gz"
-sha256="a56184aad5d0487f8996588d60d5f0c0239aea69c836098a1de9882f0674eca4"
+source="dist/nirmala-core-0.1-r70.tar.gz"
+sha256="1b4da5dd95dff16a1ccfba6f09441432d607abdf9d64d93b8bdfe72b89241265"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null

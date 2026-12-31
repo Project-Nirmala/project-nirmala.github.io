@@ -1,6 +1,6 @@
 pkgname=base
 pkgver=0.1
-pkgrel=69
+pkgrel=70
 pkgdesc="Everything needed for a bootable NirmalaSYS system"
 depends="nirmala-base nirmala-libc nirmala-core bsdtools-bin dash-bin oksh-bin gzip-bin awk-bin curl-bin ca-certificates nirpkg nircc-toolchain limine nirmala-kernel"
 source=""

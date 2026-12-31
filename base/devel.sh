@@ -1,6 +1,6 @@
 pkgname=devel
 pkgver=0.1
-pkgrel=69
+pkgrel=70
 pkgdesc="Everything needed to build ports"
 depends="nircc-toolchain bsdtools-bin awk-bin"
 source=""
