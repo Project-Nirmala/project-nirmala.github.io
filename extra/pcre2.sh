@@ -22,7 +22,7 @@ build() {
     mkdir -p ../obj
     OBJS=
     SRCS=
-    for f in auto_possess chartables chkdint compile config context convert dfa_match error extuni find_bracket maketables match match_data newline pattern_info script_run serialize string_utils study substitute substring tables ucd valid_utf xclass; do
+    for f in auto_possess chartables chkdint compile config context convert dfa_match error extuni find_bracket jit_compile maketables match match_data newline pattern_info script_run serialize string_utils study substitute substring tables ucd valid_utf xclass; do
         if [ -f pcre2_$f.c ]; then
             SRCS="$SRCS pcre2_$f.c:../obj/$f.o"
             OBJS="$OBJS ../obj/$f.o"
@@ -37,9 +37,21 @@ build() {
 
 package() {
     cd "$srcdir/pcre2-10.44"
-    mkdir -p "$pkgdir/bin" "$pkgdir/usr/lib" "$pkgdir/usr/include"
+    mkdir -p "$pkgdir/bin" "$pkgdir/usr/lib/pkgconfig" "$pkgdir/usr/include"
     cp pcre2grep "$pkgdir/bin/pcre2grep"
     chmod 755 "$pkgdir/bin/pcre2grep"
     cp libpcre2-8.a "$pkgdir/usr/lib/libpcre2-8.a"
     cp src/pcre2.h "$pkgdir/usr/include/pcre2.h"
+    cat > "$pkgdir/usr/lib/pkgconfig/libpcre2-8.pc" <<'EOF'
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: libpcre2-8
+Description: PCRE2 8-bit library
+Version: 10.44
+Libs: -L${libdir} -lpcre2-8
+Cflags: -I${includedir}
+EOF
 }
