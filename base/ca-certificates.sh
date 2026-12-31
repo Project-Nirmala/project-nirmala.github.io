@@ -1,10 +1,10 @@
 pkgname=ca-certificates
 pkgver=0.1
-pkgrel=66
+pkgrel=67
 pkgdesc="Trusted root certificates"
 depends=""
-source="dist/ca-certificates-0.1-r66.tar.gz"
-sha256="2af05552f0f383bf269903e7b60314ce1265f87324929dc57c2de5b19e2da29a"
+source="dist/ca-certificates-0.1-r67.tar.gz"
+sha256="a6f207fae919a9ebac166fb3ae89c067d75f226b365ba6455a7ba107b9a7abdf"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null
