@@ -1,10 +1,10 @@
 pkgname=gtk3
 pkgver=3.24.49
-pkgrel=6
+pkgrel=7
 pkgdesc="GTK 3 toolkit with the Papaya display backend (static)"
 depends="devel atk cairo libepoxy fontconfig freetype fribidi gdk-pixbuf glib harfbuzz pixman pango ttf-dejavu"
-source="https://download.gnome.org/sources/gtk/3.24/gtk-3.24.49.tar.xz dist/gtk3-patches-3.tar.gz"
-sha256="5ea52c6a28f0e5ecf2e9a3c2facbb30d040b73871fcd5f33cd1317e9018a146e f70ade221af88a024afbb85861fc4803806f733e5082f7a059587670580be217"
+source="https://download.gnome.org/sources/gtk/3.24/gtk-3.24.49.tar.xz dist/gtk3-patches-4.tar.gz"
+sha256="5ea52c6a28f0e5ecf2e9a3c2facbb30d040b73871fcd5f33cd1317e9018a146e 342908af415da7eb217f204bfb3bb57b804f40028dc4a52eb43fff9ff133ffda"
 
 build() {
     cd "$srcdir/gtk-3.24.49"

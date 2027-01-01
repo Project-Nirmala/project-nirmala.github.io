@@ -1,10 +1,10 @@
 pkgname=nirmala-kernel
 pkgver=0.1
-pkgrel=72
+pkgrel=73
 pkgdesc="NirmalaSYS kernel image"
 depends=""
-source="dist/nirmala-kernel-0.1-r72.tar.gz"
-sha256="a71c2c0bc94ba956ff39c24c045f1b452bb597a888794cbdbb116fd868a87a71"
+source="dist/nirmala-kernel-0.1-r73.tar.gz"
+sha256="2cfad7e2e9dd123cd1bc60904a4f3de35301b2e3ae976c07461fe72826f2f75f"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null

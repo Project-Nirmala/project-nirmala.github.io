@@ -156,6 +156,7 @@ usr/include/sys/mouse.h
 usr/include/sys/mtio.h
 usr/include/sys/param.h
 usr/include/sys/poll.h
+usr/include/sys/procinfo.h
 usr/include/sys/queue.h
 usr/include/sys/random.h
 usr/include/sys/reboot.h
@@ -229,6 +230,7 @@ bin/swapoff
 bin/swapon
 bin/sysctl
 bin/threadtest
+bin/top
 bin/unixtest
 bin/vidmode
 bin/wavplay
