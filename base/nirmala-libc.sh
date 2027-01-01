@@ -4,7 +4,7 @@ pkgrel=72
 pkgdesc="C library, dynamic linker, headers and startup files"
 depends="nirmala-base"
 source="dist/nirmala-libc-0.1-r72.tar.gz"
-sha256="77f8b501678e018685f04ddbcf9e1ae6958c48f0f3109d169f3b11502bfbfa34"
+sha256="c19f4279e7ff0069651e3df238bdcf99565ce85527974209ba14e8c95d6fceb6"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null

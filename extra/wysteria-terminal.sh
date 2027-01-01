@@ -1,10 +1,10 @@
 pkgname=wysteria-terminal
-pkgver=1.0
-pkgrel=2
+pkgver=1.1
+pkgrel=1
 pkgdesc="Wysteria, a GTK 3 terminal emulator for Papaya"
 depends="devel pkgconf gtk3 ttf-dejavu"
-source="dist/wysteria-terminal-1.0.tar.gz"
-sha256="9d28a4c2ceeed978852ef6ee688659acbc5da3ea0f838cfbb7488256574e8e5e"
+source="dist/wysteria-terminal-1.1.tar.gz"
+sha256="56779bff581d2a23ed4943f7bd0f5502f43072f850265cb5a8e9e9743f22fa73"
 
 build() {
     cd "$srcdir/wysteria-terminal-$pkgver"

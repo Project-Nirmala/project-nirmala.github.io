@@ -4,7 +4,7 @@ pkgrel=72
 pkgdesc="curl with BearSSL"
 depends="nirmala-libc ca-certificates"
 source="dist/curl-bin-0.1-r72.tar.gz"
-sha256="bec4158a4e8d68b8d148858d53aa2aca206fc0ac669860a0abf00cde4d5f5368"
+sha256="95c8279de7f4ece97bc2d1be6ea84dd3e7bda027d756473a79bc9f898b8c2790"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null
