@@ -1,6 +1,6 @@
-pkgname=eve-compositor
+pkgname=evewm
 pkgver=1.0
-pkgrel=6
+pkgrel=8
 pkgdesc="Eve, a GTK 3 window manager for Papaya"
 depends="devel pkgconf gtk3 wysteria-terminal"
 source="dist/eve-compositor-1.0.tar.gz"
@@ -14,6 +14,6 @@ build() {
 
 package() {
     mkdir -p "$pkgdir/usr/bin"
-    cp "$srcdir/eve-compositor-$pkgver/eve-compositor" "$pkgdir/usr/bin/eve-compositor"
-    chmod 755 "$pkgdir/usr/bin/eve-compositor"
+    cp "$srcdir/eve-compositor-$pkgver/eve-compositor" "$pkgdir/usr/bin/evewm"
+    chmod 755 "$pkgdir/usr/bin/evewm"
 }
