@@ -4,7 +4,7 @@ pkgrel=72
 pkgdesc="The oksh shell with history and line editing"
 depends="nirmala-libc"
 source="dist/oksh-bin-0.1-r72.tar.gz"
-sha256="db4fb9e137ad99fef508221b9bcb4fc793882eced68dff44c534e0402d1e5140"
+sha256="0c713250c108f64046ceae4bc21a49a396e3194047bbc155cd9df28ba26718a6"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null

@@ -4,7 +4,7 @@ pkgrel=72
 pkgdesc="Trusted root certificates"
 depends=""
 source="dist/ca-certificates-0.1-r72.tar.gz"
-sha256="a2867ec7b63ca8966b47997f82779a090b09e05f8f2a56bec20b2c4ec4ba6de0"
+sha256="dd31b42cb8c8dd747d95fbd4ec59ae5c445dd86193f069bd75313f7641c74b7d"
 
 package() {
     tar -c -C "$srcdir/payload" -f - . | tar -x -p -C "$pkgdir" -f - 2>/dev/null
