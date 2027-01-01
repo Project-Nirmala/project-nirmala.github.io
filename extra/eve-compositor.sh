@@ -1,6 +1,6 @@
 pkgname=eve-compositor
 pkgver=1.0
-pkgrel=5
+pkgrel=6
 pkgdesc="Eve, a GTK 3 window manager for Papaya"
 depends="devel pkgconf gtk3 wysteria-terminal"
 source="dist/eve-compositor-1.0.tar.gz"

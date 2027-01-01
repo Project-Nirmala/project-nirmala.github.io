@@ -1,6 +1,6 @@
 pkgname=pango
 pkgver=1.50.14
-pkgrel=1
+pkgrel=2
 pkgdesc="International text layout and rendering library (static)"
 depends="devel glib cairo freetype fontconfig fribidi harfbuzz"
 source="https://download.gnome.org/sources/pango/1.50/pango-1.50.14.tar.xz"
