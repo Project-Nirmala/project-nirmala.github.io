@@ -1,16 +1,16 @@
 pkgname=evewm-bin
 handle=evewm
-pkgver=1.0
-pkgrel=8
-pkgdesc="Eve, a GTK 3 window manager for Papaya (prebuilt)"
-depends="pkgconf gtk3 wysteria-terminal"
-source="https://github.com/Project-Nirmala/project-nirmala.github.io/releases/download/bin-evewm-1.0-8/evewm-1.0-8-x86_64.tar.gz"
-sha256="8056e9a5274daf1b823757bfbdb7844a1cc92d7a724f088eab8cc0269df336f6"
+pkgver=2.4
+pkgrel=1
+pkgdesc="Eve, a small window manager for Papaya (prebuilt)"
+depends=""
+source="https://github.com/Project-Nirmala/project-nirmala.github.io/releases/download/bin-evewm-2.4-1/evewm-2.4-1-x86_64.tar.gz"
+sha256="167616f9550df9bea67a344699c0f1fa41d4747398bff2e6b0ab2695164eaa2e"
 
 build() {
     :
 }
 
 package() {
-    cp -R "$srcdir/evewm-1.0-8/." "$pkgdir/"
+    cp -R "$srcdir/evewm-2.4-1/." "$pkgdir/"
 }
